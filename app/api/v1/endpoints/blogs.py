@@ -43,9 +43,6 @@ def obtener_nombre_usuario(user_id: str) -> str:
     return "Un administrador"
 
 def obtener_usuario_opcional(request: Request):
-    """
-    Extrae el ID de usuario si existe una sesión/token activa, de lo contrario retorna None.
-    """
     try:
         token = request.cookies.get("access_token")
         if not token:
@@ -75,7 +72,6 @@ async def subir_imagen_blog(
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Error al subir imagen: {str(e)}")
 
-
 @router.get("/publico", response_model=List[BlogResponse])
 async def listar_blogs_publicos(redis_client: Redis = Depends(get_redis)):
     cache_key = "cache:blogs:publicos"
@@ -96,7 +92,6 @@ async def listar_blogs_publicos(redis_client: Redis = Depends(get_redis)):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error al obtener blogs: {str(e)}")
 
-
 @router.get("/", response_model=List[BlogResponse])
 async def listar_blogs(
     usuario_id: str = Depends(verificar_permiso("blogs_access")),
@@ -116,7 +111,6 @@ async def listar_blogs(
         raise he
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error al obtener blogs: {str(e)}")
-
 
 @router.post("/", status_code=status.HTTP_201_CREATED)
 async def crear_blog(
@@ -161,7 +155,6 @@ async def crear_blog(
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Error al crear blog: {str(e)}")
 
-
 @router.put("/{blog_id}")
 async def actualizar_blog(
     blog_id: str,
@@ -200,7 +193,6 @@ async def actualizar_blog(
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Error al actualizar blog: {str(e)}")
 
-
 @router.put("/toggle-estado/{blog_id}")
 async def alternar_estado_blog(
     blog_id: str,
@@ -238,7 +230,6 @@ async def alternar_estado_blog(
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Error al cambiar estado del blog: {str(e)}")
 
-
 @router.get("/slug/{slug}")
 async def obtener_blog_por_slug(slug: str, redis_client: Redis = Depends(get_redis)):
     cache_key = f"cache:blogs:slug:{slug}"
@@ -271,7 +262,6 @@ async def listar_comentarios_blog(blog_id: str, redis_client: Redis = Depends(ge
     cached_data = await redis_client.get(cache_key)
     if cached_data:
         return json.loads(cached_data)
-
     try:
         res = supabase_admin.table("comentario_blogs") \
             .select("*, usuarios(nombres, apellidos, correo, imagen_perfil)") \

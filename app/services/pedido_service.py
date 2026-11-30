@@ -3,10 +3,18 @@ from app.schemas.pedido_schema import CrearPedidoRequest
 from app.services.pasarela_pago import crear_preferencia_mp
 from app.services.notificaciones_service import notificar_administradores
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from passlib.context import CryptContext
 from fastapi import HTTPException
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+ZONA_PERU = ZoneInfo("America/Lima")
+
+def ahora_peru() -> datetime:
+    return datetime.now(ZONA_PERU).replace(tzinfo=None)
+
+def get_password_hash(password: str) -> str:
+    return pwd_context.hash(password)
 
 def get_password_hash(password: str) -> str:
     return pwd_context.hash(password)
@@ -176,6 +184,7 @@ def procesar_nueva_orden(datos: CrearPedidoRequest, token: str = None, user_id: 
         "id_cupon": id_cupon,
         "total": total_final,
         "estado": "pendiente",
+        "fecha_hora_pedido": ahora_peru().isoformat(),
         "tipo_comprobante": datos.cliente.tipo_comprobante,
         "ruc_factura": datos.cliente.ruc_factura if datos.cliente.tipo_comprobante == "factura" else None,
         "razon_social_factura": datos.cliente.razon_social if datos.cliente.tipo_comprobante == "factura" else None,
@@ -240,7 +249,7 @@ def procesar_nueva_orden(datos: CrearPedidoRequest, token: str = None, user_id: 
 
 def limpiar_pedidos_abandonados():
     try:
-        tiempo_limite = (datetime.utcnow() - timedelta(hours=1)).isoformat()
+        tiempo_limite = (ahora_peru() - timedelta(hours=1)).isoformat()
 
         res_pedidos = supabase_admin.table("pedidos") \
             .select("id") \

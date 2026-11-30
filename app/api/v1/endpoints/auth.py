@@ -353,7 +353,6 @@ def login_con_google(response: Response):
             }
         })
 
-        # Extraer el code_verifier generado por esta instancia de Supabase
         storage_key = f"{auth_client.auth._storage_key}-code-verifier"
         code_verifier = auth_client.auth._storage.get_item(storage_key)
 
@@ -372,7 +371,6 @@ def login_con_google(response: Response):
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Error iniciando OAuth: {str(e)}")
 
-
 @router.get("/callback")
 def google_callback(request: Request, code: str = None, error: str = None):
     if error or not code:
@@ -382,7 +380,6 @@ def google_callback(request: Request, code: str = None, error: str = None):
     if not code_verifier:
         print("[ERROR CALLBACK]: Cookie sb_code_verifier no encontrada")
         return RedirectResponse(url=f"{FRONTEND_URL}/main/iniciar-sesion.html?error=sesion_expirada", status_code=302)
-
     try:
         auth_client = crear_cliente_auth()
         res = auth_client.auth.exchange_code_for_session({
