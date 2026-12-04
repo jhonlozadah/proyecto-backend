@@ -131,12 +131,11 @@ def procesar_nueva_orden(datos: CrearPedidoRequest, token: str = None, user_id: 
         precio = float(precio_base)
         subtotal_item = precio * item.cantidad
         subtotal_real += subtotal_item
-
         meta_productos[str(item.id_producto)] = {
             "id": str(prod.get("sku") or prod["id"]),
             "nombre": prod["nombre"],
             "descripcion_corta": prod.get("descripcion_corta") or f"Material de construcción - {prod['nombre']}"
-        }
+        } 
 
         detalles_pedido.append({
             "id_producto": item.id_producto,

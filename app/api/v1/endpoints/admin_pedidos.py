@@ -108,6 +108,7 @@ async def obtener_detalle_pedido_admin(
             .eq("id_pedido", pedido_id)
             .execute()
         )
+        
         metodo_pago = (
             res_venta.data[0].get("metodo_pago", "Mercado Pago")
             if res_venta.data

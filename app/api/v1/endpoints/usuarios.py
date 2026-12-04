@@ -239,7 +239,6 @@ async def activar_mfa(
 
         verify_data = res_verify.json()
         nuevo_token = verify_data.get("access_token")
-
         url_db = f"{settings.SUPABASE_URL}/rest/v1/usuarios?id=eq.{usuario_id}"
         res_db = requests.patch(url_db, headers=headers, json={"mfa_activo": True})
         if res_db.status_code >= 400:

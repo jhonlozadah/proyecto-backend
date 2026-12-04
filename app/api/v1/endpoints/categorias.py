@@ -58,7 +58,7 @@ async def listar_categorias_publicas(redis_client: Redis = Depends(get_redis)):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-@router.post("/")
+@router.post("/") 
 async def crear_categoria(
     nombre: str = Form(...),
     descripcion: str = Form(None),
@@ -157,7 +157,6 @@ async def alternar_estado(
             
         nuevo_estado = not cat.data.get("estado", True)
         nombre_cat = cat.data.get("nombre", "Desconocida")
-        
         supabase_admin.table("categorias").update({"estado": nuevo_estado}).eq("id", categoria_id).execute()
         
         try:
@@ -171,7 +170,6 @@ async def alternar_estado(
             )
         except Exception as e:
             print(f"[ERROR NOTIFICACIÓN] {e}")
-        
         await redis_client.delete("cache:categorias:todas", "cache:categorias:publicas")
         return {"mensaje": "Estado actualizado exitosamente", "nuevo_estado": nuevo_estado}
     except HTTPException as he:

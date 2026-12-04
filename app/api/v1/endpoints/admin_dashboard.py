@@ -64,18 +64,14 @@ def _calcular_metricas_supabase() -> dict:
 
     array_ventas_dia = [ventas_por_dia[i] for i in range(7)]
     array_ingresos_mes = [ingresos_por_mes[i] for i in range(1, 13)]
-
     prod_res = supabase_admin.table("productos").select("id", count="exact").execute()
     total_productos = prod_res.count if prod_res.count else 0
-
     pedidos_res = supabase_admin.table("pedidos").select("id", count="exact").execute()
     total_pedidos = pedidos_res.count if pedidos_res.count else 0
-
     pagos_completados = len(ventas)
     carritos_creados = total_pedidos
     inicio_checkout = total_pedidos
     pedidos_abandonados = total_pedidos - pagos_completados
-
     tasa_conversion = round((pagos_completados / total_clientes) * 100, 1) if total_clientes > 0 else 0.0
     ticket_promedio = ingresos_totales / pagos_completados if pagos_completados > 0 else 0
     ltv = ingresos_totales / total_clientes if total_clientes > 0 else 0
@@ -142,7 +138,6 @@ def _calcular_metricas_supabase() -> dict:
             "alertas_stock": alertas_stock,
         },
     }
-
 
 @router.get("/")
 async def obtener_estadisticas_dashboard(
