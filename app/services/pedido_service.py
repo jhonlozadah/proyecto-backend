@@ -16,9 +16,6 @@ def ahora_peru() -> datetime:
 def get_password_hash(password: str) -> str:
     return pwd_context.hash(password)
 
-def get_password_hash(password: str) -> str:
-    return pwd_context.hash(password)
-
 def procesar_nueva_orden(datos: CrearPedidoRequest, token: str = None, user_id: str = None):
     if not user_id and token:
         try:

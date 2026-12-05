@@ -9,7 +9,6 @@ import asyncio
 
 security = HTTPBearer(auto_error=False)
 
-
 def _hash_token(token: str) -> str:
     return hashlib.sha256(token.encode("utf-8")).hexdigest()[:24]
 
@@ -120,7 +119,6 @@ async def obtener_usuario_admin(usuario_id: str = Depends(obtener_usuario_actual
             detail="Error al verificar los permisos del usuario."
         )
 
-
 def verificar_permiso(clave_permiso: str):
     async def usuario_tiene_permiso(usuario_id: str = Depends(obtener_usuario_actual)):
         res = supabase_admin.table("usuarios") \
@@ -152,7 +150,6 @@ def verificar_permiso(clave_permiso: str):
             )
         return usuario_id
     return usuario_tiene_permiso
-
 
 def rate_limiter(max_requests: int = 10, window_seconds: int = 60):
     async def _rate_limit(

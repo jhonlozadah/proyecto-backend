@@ -165,7 +165,6 @@ async def alternar_estado_marca(
             
         nuevo_estado = not marca.data.get("estado", True)
         nombre_marca = marca.data.get("nombre", "Desconocida")
-        
         supabase_admin.table("marcas").update({"estado": nuevo_estado}).eq("id", marca_id).execute()
         
         try:

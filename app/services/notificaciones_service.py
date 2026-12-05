@@ -20,6 +20,7 @@ def notificar_administradores(tipo: str, titulo: str, mensaje: str, enlace: str 
                 "mensaje": mensaje,
                 "enlace": enlace
             })
+            
         if nuevas_notificaciones:
             supabase_admin.table("notificaciones").insert(nuevas_notificaciones).execute()
             

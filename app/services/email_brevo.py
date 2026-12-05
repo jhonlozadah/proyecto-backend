@@ -130,7 +130,6 @@ def enviar_correo_recuperacion(email_destino: str, codigo: str) -> bool:
 
     return True
 
-
 def enviar_correo_estado_pedido(email_destino: str, nombre_cliente: str, pedido_id: str, nuevo_estado: str) -> bool:
     url = "https://api.brevo.com/v3/smtp/email"
     headers = {

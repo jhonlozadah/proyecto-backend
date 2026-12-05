@@ -26,7 +26,6 @@ def crear_preferencia_endpoint(
         auth_header = request.headers.get("Authorization")
         if auth_header and auth_header.startswith("Bearer "):
             token = auth_header.split(" ", 1)[1].strip()
-
     try:
         link_pago = procesar_nueva_orden(datos=datos, token=token, user_id=usuario_id)
         return {"init_point": link_pago}

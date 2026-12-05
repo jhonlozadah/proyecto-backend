@@ -33,7 +33,6 @@ async def listar_cupones(
     cached_data = await redis_client.get(cache_key)
     if cached_data:
         return json.loads(cached_data)
-
     try:
         res = supabase_admin.table("cupones").select("*").order("fecha_inicio", desc=True).execute()
         if res.data:
@@ -101,7 +100,6 @@ async def actualizar_cupon(
         res = supabase_admin.table("cupones").update(update_data).eq("id", cupon_id).execute()
         if not res.data:
             raise HTTPException(status_code=404, detail="Cupón no encontrado")
-        
         try:
             autor = obtener_nombre_usuario(usuario_id)
             codigo = res.data[0].get("codigo_cupon", "Desconocido")
@@ -113,7 +111,6 @@ async def actualizar_cupon(
             )
         except Exception as e:
             print(f"[ERROR NOTIFICACIÓN] {e}")
-
         await redis_client.delete("cache:admin:cupones_lista")
         return {"mensaje": "Cupón actualizado exitosamente", "data": res.data[0]}
     except HTTPException as he:
@@ -165,14 +162,12 @@ async def validar_cupon_publico(datos: ValidarCuponRequest):
             raise HTTPException(status_code=404, detail="El código de cupón ingresado no existe.")
         
         cupon = res.data[0]
-        
         if not cupon.get("estado", True):
             raise HTTPException(status_code=400, detail="Este cupón se encuentra inactivo.")
             
         ahora = datetime.now(timezone.utc).replace(tzinfo=None)
         fecha_inicio = datetime.fromisoformat(cupon["fecha_inicio"].replace("Z", "+00:00")).replace(tzinfo=None)
         fecha_expiracion = datetime.fromisoformat(cupon["fecha_expiracion"].replace("Z", "+00:00")).replace(tzinfo=None)
-        
         if ahora < fecha_inicio:
             raise HTTPException(status_code=400, detail="Este cupón aún no está disponible.")
             

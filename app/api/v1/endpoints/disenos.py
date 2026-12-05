@@ -24,17 +24,14 @@ def obtener_nombre_usuario(user_id: str) -> str:
 @router.get("/publicos", dependencies=[Depends(rate_limiter(max_requests=60, window_seconds=60))])
 async def obtener_disenos_publicos(redis_client: Redis = Depends(get_redis)):
     cache_key = "cache:disenos:publicos"
-    
     cached_data = await redis_client.get(cache_key)
     if cached_data:
         return json.loads(cached_data)
-
     try:
         response = supabase_admin.table("disenos").select("*").eq("estado", True).order("orden", desc=False).execute()
         
         if response.data:
             await redis_client.setex(cache_key, 1800, json.dumps(response.data))
-            
         return response.data
     except HTTPException as he:
         raise he

@@ -101,7 +101,6 @@ def _calcular_metricas_supabase() -> dict:
 
     lista_ranking = sorted(productos_ranking.values(), key=lambda x: x["ingresos"], reverse=True)
     top_5_productos = lista_ranking[:5]
-
     stock_res = (
         supabase_admin.table("productos")
         .select("nombre, id, stock")
