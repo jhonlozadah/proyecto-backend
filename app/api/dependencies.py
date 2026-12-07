@@ -72,7 +72,6 @@ async def obtener_usuario_actual(
             await redis_client.setex(cache_key, 60, user_id)
         except RedisError:
             pass
-
         return user_id
 
     except HTTPException:

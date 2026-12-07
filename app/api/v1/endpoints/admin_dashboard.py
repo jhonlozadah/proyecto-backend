@@ -103,10 +103,9 @@ def _calcular_metricas_supabase() -> dict:
     top_5_productos = lista_ranking[:5]
     stock_res = (
         supabase_admin.table("productos")
-        .select("nombre, id, stock")
+        .select("id, nombre, sku, stock, imagen_principal, estado")
         .lte("stock", 10)
         .order("stock", desc=False)
-        .limit(5)
         .execute()
     )
     alertas_stock = stock_res.data or []

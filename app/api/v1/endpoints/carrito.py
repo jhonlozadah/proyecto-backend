@@ -6,9 +6,7 @@ from app.api.dependencies import obtener_usuario_actual, rate_limiter
 
 router = APIRouter()
 
-# Evita condiciones de carrera cuando un mismo usuario envía múltiples clics simultáneos
 _user_locks: dict[str, asyncio.Lock] = defaultdict(asyncio.Lock)
-
 
 def _construir_respuesta_carrito(uid: str) -> dict:
     respuesta = supabase.table("carrito").select(
@@ -44,12 +42,10 @@ def _construir_respuesta_carrito(uid: str) -> dict:
         "cantidad_total": sum(i["cantidad"] for i in items)
     }
 
-
 @router.get("/")
 def obtener_carrito(usuario=Depends(obtener_usuario_actual)):
     uid = usuario.get("id") if isinstance(usuario, dict) else getattr(usuario, "id", str(usuario))
     return _construir_respuesta_carrito(uid)
-
 
 @router.post("/agregar", dependencies=[Depends(rate_limiter(max_requests=40, window_seconds=10))])
 async def agregar_al_carrito(datos: dict, usuario=Depends(obtener_usuario_actual)):
@@ -95,7 +91,6 @@ async def agregar_al_carrito(datos: dict, usuario=Depends(obtener_usuario_actual
 
         carrito_actualizado = _construir_respuesta_carrito(uid)
         return {"mensaje": "Producto agregado", **carrito_actualizado}
-
 
 @router.put("/actualizar", dependencies=[Depends(rate_limiter(max_requests=40, window_seconds=10))])
 async def actualizar_cantidad(datos: dict, usuario=Depends(obtener_usuario_actual)):

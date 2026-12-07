@@ -236,7 +236,6 @@ async def obtener_blog_por_slug(slug: str, redis_client: Redis = Depends(get_red
     cached_data = await redis_client.get(cache_key)
     if cached_data:
         return json.loads(cached_data)
-
     try:
         res = supabase_admin.table("blogs") \
             .select("*, categorias(nombre), usuarios(nombres, apellidos, imagen_perfil)") \
@@ -326,7 +325,6 @@ async def listar_comentarios_admin(
     cached_data = await redis_client.get(cache_key)
     if cached_data:
         return json.loads(cached_data)
-
     try:
         res = supabase_admin.table("comentario_blogs") \
             .select("*, blogs(titulo, id_categoria, categorias(nombre)), usuarios(nombres, apellidos, correo)") \
